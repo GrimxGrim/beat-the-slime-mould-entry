@@ -1,5 +1,10 @@
 # Beat the slime mould — entry
 
+Practice score: ~70.2 average (own scorer; Berlin 46.7, Madrid 61.3, Seoul 58.5, Vienna 67.5, Warsaw 116.8)
+Recipe: Greedily add the attached track segment that newly covers the most people per kilometre over a peak-spanning backbone until about 76% of people are within 1 km, splitting segments at crossings so junctions are free. Then add best-value shortcut/cycle segments until detour and cut-off targets are met, prune anything removable, and keep the shortest feasible build across twelve grid placements.
+Change that saved the most track: replacing the dense population grid mesh with greedy coverage-per-kilometre segment selection (held entry ~121.6 average to ~70.2).
+Where it will fail: a final city whose real railway already covers well over 76% of people, or has detour under 1.31 / cut-off under 0.04, would cap that city at 150; sparse-real-network cities like Warsaw also score poorly because the safety targets overbuild there.
+
 `entry.py` designs a railway from population cells and population peaks only:
 people in, railway out. No stored networks, no place lists, no internet,
 deterministic, pure Python plus optional NumPy (with a pure-Python fallback).
